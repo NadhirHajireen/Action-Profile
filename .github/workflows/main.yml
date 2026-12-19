@@ -1,12 +1,15 @@
 name: Build Workflow
 on:
-  #push:
-  #  branches:
-  #    - main
-  
-  pull_request:
+  push:
     branches:
       - main
+  
+  #pull_request:
+  #  branches:
+  #    - main
+
+permissions:
+  contents: read
 
 jobs:
   Build:
@@ -17,6 +20,15 @@ jobs:
 
       - name: Maven Build
         run: mvn install
+      
+      - name: Upload Build Artifact (WAR File)
+        uses: actions/upload-artifact@v4
+        with:
+          name: target/*.war
+      
+      - name: Notify If Build Fails
+        if: failure()
+        run: echo "Build failed. Please check the logs for details."
 
   Testing:
     runs-on: ubuntu-latest
