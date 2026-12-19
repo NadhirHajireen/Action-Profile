@@ -83,7 +83,7 @@ jobs:
           name: trivy-scan-results
           path: trivy-results.json
 
-  Built and Publish:
+  Built_and_Publish:
     name: Build and Publish Docker Image
     runs-on: ubuntu-latest
     environment: production
