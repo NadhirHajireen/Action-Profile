@@ -1,8 +1,11 @@
+### TEST ###
+
 name: Build Workflow
 on:
   push:
     branches:
       - main
+      - test
   
   #pull_request:
   #  branches:
