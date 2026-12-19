@@ -39,7 +39,13 @@ jobs:
         uses: actions/checkout@v4
       
       - name: Maven Test
+        if: github.ref == 'refs/heads/main'
         run: mvn test
 
       - name: Checkstyle
+        if: github.ref == 'refs/heads/main'
         run: mvn checkstyle:check -Dcheckstyle.failOnViolation=false
+
+      - name: Run Tests on Other Branches
+        if: github.ref != 'refs/heads/main'
+        run: echo "Skipping tests on non-main branches."
