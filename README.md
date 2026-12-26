@@ -166,16 +166,6 @@ These figures describe one successful run, not long-term performance.
 
 Do not commit access keys, tokens or private keys.
 
-## Scope and future improvements
-
-The pipeline ends when the image is published to ECR. It does not deploy the application. Possible next steps:
-
-- Deploy the image to Amazon ECS.
-- Replace long-lived AWS keys with GitHub OIDC.
-- Fail the pipeline on high or critical Trivy findings, and scan the built image too.
-- Set the Java version explicitly with `actions/setup-java`, matching the Docker build.
-- Add coverage reporting and a code quality gate.
-
 ## Acknowledgements
 
 The Java application is an existing sample project, and credit for it belongs to its original authors. The focus of this repository is the pipeline and containerization.
